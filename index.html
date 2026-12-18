@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator PPh 21 Indonesia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🧮 Kalkulator PPh 21</h1>
+      <p>Penghitung PPh 21 karyawan Indonesia berdasarkan tarif terbaru (UU HPP &amp; PP 94/2020)</p>
+    </header>
+
+    <form id="formKalkulator" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="gaji">Gaji bruto per bulan (Rp)</label>
+          <input type="number" id="gaji" placeholder="Misal 10000000" min="0" required>
+        </div>
+        <div class="field">
+          <label for="status">Status pernikahan</label>
+          <select id="status">
+            <option value="TK">Belum menikah (TK/0)</option>
+            <option value="K">Sudah menikah (K/0)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tanggungan">Jumlah tanggungan (maks 3)</label>
+          <select id="tanggungan">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bpjsKes">BPJS Kesehatan (iuran peserta 1%, dibayar karyawan)</label>
+          <input type="number" id="bpjsKes" placeholder="0" min="0">
+          <p class="hint">Contoh: 1% × gaji, dasar upah maks Rp 12.000.000/bulan</p>
+        </div>
+        <div class="field">
+          <label for="jht">BPJS Ketenagakerjaan – JHT (iuran karyawan 2%)</label>
+          <input type="number" id="jht" placeholder="0" min="0">
+        </div>
+        <div class="field">
+          <label for="jp">BPJS Ketenagakerjaan – JP (iuran karyawan 1%)</label>
+          <input type="number" id="jp" placeholder="0" min="0">
+        </div>
+        <div class="field">
+          <label for="jkk">BPJS Ketenagakerjaan – JKK (bebani perusahaan)</label>
+          <input type="number" id="jkk" placeholder="0" min="0">
+          <p class="hint">Tidak dipotong dari gaji karyawan, ditampilkan sebagai biaya perusahaan</p>
+        </div>
+        <div class="field">
+          <label for="jkm">BPJS Ketenagakerjaan – JKM (bebani perusahaan)</label>
+          <input type="number" id="jkm" placeholder="0" min="0">
+          <p class="hint">Tidak dipotong dari gaji karyawan, ditampilkan sebagai biaya perusahaan</p>
+        </div>
+        <div class="field">
+          <label for="pensiun">Iuran pensiun wajib (jika ada, dibayar karyawan)</label>
+          <input type="number" id="pensiun" placeholder="0" min="0">
+        </div>
+      </div>
+      <button type="submit" id="btnHitung">Hitung PPh 21</button>
+    </form>
+
+    <div id="hasil" class="hasil hidden">
+      <h2>Hasil Perhitungan</h2>
+      <div class="ringkasan">
+        <div class="card">
+          <div class="label">PPh 21 yang dipotong per bulan</div>
+          <div class="nilai" id="nilaiPph">Rp 0</div>
+        </div>
+        <div class="card">
+          <div class="label">Total potongan lain (BPJS + pensiun)</div>
+          <div class="nilai" id="nilaiLain">Rp 0</div>
+        </div>
+        <div class="card">
+          <div class="label">Gaji bersih (nett) per bulan</div>
+          <div class="nilai" id="nilaiNett">Rp 0</div>
+        </div>
+      </div>
+
+      <table class="tabel-breakdown">
+        <thead>
+          <tr><th>Komponen</th><th>Nominal (per bulan)</th><th>Keterangan</th></tr>
+        </thead>
+        <tbody id="tbodyBreakdown"></tbody>
+      </table>
+
+      <div class="detail">
+        <h3>Detail Dasar Pengenaan Pajak (PKP)</h3>
+        <ul>
+          <li><strong>PTKP tahunan:</strong> Rp <span id="detPtkl">0</span> (<span id="detPtklBln">0</span> per bulan)</li>
+          <li><strong>Biaya jabatan (5% bruto, maks Rp 500.000/bln):</strong> Rp <span id="detBj">0</span></li>
+          <li><strong>PKP tahunan:</strong> Rp <span id="detPkp">0</span></li>
+          <li><strong>PPh 21 tahunan:</strong> Rp <span id="detPphTahunan">0</span></li>
+        </ul>
+      </div>
+
+      <div class="catatan">
+        <p><strong>Catatan:</strong> Tarif PPh 21 mengikuti PP 94/2020 (pelaksanaan UU HPP): 5% s/d Rp 60 juta, 15% s/d Rp 250 juta, 25% s/d Rp 500 juta, 30% s/d Rp 5 miliar, dan 35% di atas Rp 5 miliar per tahun. PTKP: TK/0 Rp 54 juta/tahun, K/0 Rp 58,5 juta/tambah, ditambah Rp 4,5 juta per tanggungan (maks 3 orang). Biaya jabatan 5% dari gaji bruto, maksimal Rp 500.000 per bulan. JKK dan JKM dibayar sepenuhnya oleh perusahaan, tidak mengurangi gaji nett karyawan.</p>
+        <p><em>Perhitungan ini bersifat estimasi. Untuk slip gaji resmi, sesuaikan dengan kebijakan payroll perusahaan dan perhitungan kumulatif PPh 21 tahunan (termasuk kredit PPh 21 bulan-bulan sebelumnya).</em></p>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
